@@ -1,11 +1,20 @@
-# Landing page
+# Relead landing page
 
-Relead public website. Plain HTML and CSS, no build step.
-
-Open `index.html` in a browser, or serve the folder:
+Angular 22 + Angular Material (Material 3, orange/violet theme).
 
 ```sh
-python3 -m http.server 8000
+npm install
+npm start          # dev server on http://localhost:4200
+npm run build      # production build in dist/landing/browser
 ```
 
-TODO: connect the waitlist form to a real backend.
+## Structure
+
+- `src/app/app.*`: page sections (hero, stats, problem, how it works, ban-safe toggle, pricing slider, FAQ, waitlist)
+- `src/app/demo/`: interactive, simulated product demo in the hero (pick an example or type a URL)
+- `src/app/shared/reveal.directive.ts`: fade-in on scroll
+
+## TODO
+
+- Connect the waitlist form to a real backend (`joinWaitlist()` in `app.ts`)
+- Real logo and favicon

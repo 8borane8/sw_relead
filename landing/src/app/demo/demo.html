@@ -1,0 +1,84 @@
+<div class="demo">
+  <div class="window-bar">
+    <span></span><span></span><span></span>
+    <small>app.relead.io</small>
+  </div>
+
+  <form class="url-row" (ngSubmit)="submit()">
+    <mat-icon>link</mat-icon>
+    <input name="url" [(ngModel)]="url" placeholder="yourproduct.com" aria-label="Your product URL" />
+    <button mat-flat-button type="submit" [disabled]="stage() === 'reading'">
+      Find my buyers
+    </button>
+  </form>
+
+  <mat-chip-set class="examples" aria-label="Example products">
+    <small>Try:</small>
+    @for (p of examples; track p.url) {
+      <mat-chip (click)="pick(p)" [highlighted]="product().url === p.url && step() > 0">{{ p.name }}</mat-chip>
+    }
+  </mat-chip-set>
+
+  <div class="body">
+    @switch (stage()) {
+      @case ('idle') {
+        <div class="empty">
+          <mat-icon>travel_explore</mat-icon>
+          <p>Paste a URL or pick an example.<br />Watch Relead find your buyers.</p>
+        </div>
+      }
+      @case ('reading') {
+        <div class="empty">
+          <p class="muted">Reading {{ product().url }}…</p>
+          <mat-progress-bar mode="indeterminate" />
+        </div>
+      }
+      @default {
+        <div class="usecases">
+          @for (u of product().useCases; track u) {
+            <span class="tag">{{ u }}</span>
+          }
+        </div>
+
+        <ul class="threads">
+          @for (t of product().threads.slice(0, shownThreads()); track t.title; let first = $first) {
+            <li class="thread" [class.top]="first">
+              <div class="meta"><b>{{ t.sub }}</b> · {{ t.age }} ago</div>
+              <div class="title">{{ t.title }}</div>
+              <div class="score" [matTooltip]="'Buying intent'">
+                <div class="bar"><div [style.width.%]="t.score"></div></div>
+                <b>{{ t.score }}</b>
+              </div>
+            </li>
+          }
+        </ul>
+
+        @if (step() >= 3) {
+          <div class="draft">
+            <div class="label"><mat-icon>edit_note</mat-icon> Suggested reply · you post it</div>
+            <p>{{ product().draft }}</p>
+            @if (stage() === 'draft') {
+              <div class="actions">
+                <button mat-flat-button (click)="approve()"><mat-icon>check</mat-icon> Approve &amp; post</button>
+                <button mat-button (click)="reset()">Skip</button>
+              </div>
+            } @else {
+              <div class="posted"><mat-icon>verified</mat-icon> Posted from your account</div>
+            }
+          </div>
+        }
+
+        @if (stage() === 'lead') {
+          <div class="lead">
+            <span class="pulse"></span>
+            <div>
+              <b>Hot lead · {{ product().lead.who }}</b>
+              <small>Needs: {{ product().lead.need }} · {{ product().lead.objection }}</small>
+            </div>
+            <button mat-icon-button (click)="reset()" aria-label="Restart demo"><mat-icon>replay</mat-icon></button>
+          </div>
+        }
+      }
+    }
+  </div>
+</div>

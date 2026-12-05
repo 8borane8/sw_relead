@@ -1,0 +1,206 @@
+<mat-toolbar class="nav">
+  <div class="container nav-inner">
+    <a href="#" class="logo">re<span>lead</span></a>
+    <nav class="links">
+      <a mat-button href="#how">How it works</a>
+      <a mat-button href="#safe">Ban-safe</a>
+      <a mat-button href="#pricing">Pricing</a>
+      <a mat-button href="#faq">FAQ</a>
+    </nav>
+    <a mat-flat-button href="#waitlist">Get early access</a>
+  </div>
+</mat-toolbar>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="pill"><mat-icon>bolt</mat-icon> For indie devs &amp; vibecoders</span>
+        <h1>
+          You build.<br />
+          We find your<br />
+          @for (w of words; track w; let i = $index) {
+            @if (i === wordIndex()) {
+              <span class="accent rotating">{{ w }}</span>
+            }
+          }
+        </h1>
+        <p class="sub">Your customers are on Reddit, describing your product. We bring them to you.</p>
+        <div class="cta-row">
+          <a mat-flat-button class="big" href="#waitlist">Get early access</a>
+          <a mat-stroked-button class="big" href="#how">How it works</a>
+        </div>
+        <p class="fine"><mat-icon>check_circle</mat-icon> No bots <mat-icon>check_circle</mat-icon> No fake accounts <mat-icon>check_circle</mat-icon> No cold DMs</p>
+      </div>
+      <app-demo class="hero-demo" />
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="container stats-grid">
+      <div reveal><b>130M</b><span>people on Reddit every day</span></div>
+      <div reveal><b>1M</b><span>new Lovable projects a week</span></div>
+      <div reveal><b>0</b><span>fake accounts. Ever.</span></div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="section">
+    <div class="container">
+      <h2 class="center" reveal>Shipping is easy.<br /><span class="accent">Selling isn’t.</span></h2>
+      <div class="cards3">
+        <mat-card appearance="outlined" reveal>
+          <mat-icon class="ic">notifications</mat-icon>
+          <h3>Alert tools</h3>
+          <p>Send you keywords. You do the rest.</p>
+        </mat-card>
+        <mat-card appearance="outlined" reveal>
+          <mat-icon class="ic">smart_toy</mat-icon>
+          <h3>Spam bots</h3>
+          <p>Post for you. Until the ban.</p>
+        </mat-card>
+        <mat-card class="hl" reveal>
+          <mat-icon class="ic">favorite</mat-icon>
+          <h3>Relead</h3>
+          <p>Finds them. Warms them. Hands them over.</p>
+        </mat-card>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section class="section tinted" id="how">
+    <div class="container">
+      <h2 class="center" reveal>Four steps. <span class="accent">Zero cold DMs.</span></h2>
+      <div class="steps">
+        @for (s of steps; track s.title; let i = $index) {
+          <mat-card
+            class="step"
+            [class.active]="i === activeStep()"
+            (mouseenter)="activeStep.set(i)"
+            reveal
+          >
+            <div class="num">{{ i + 1 }}</div>
+            <mat-icon class="ic">{{ s.icon }}</mat-icon>
+            <h3>{{ s.title }}</h3>
+            <p>{{ s.text }}</p>
+          </mat-card>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SAFE -->
+  <section class="section" id="safe">
+    <div class="container safe">
+      <div reveal>
+        <h2>Sell on Reddit.<br /><span class="accent">Keep your account.</span></h2>
+        <p class="sub">Reddit is wiping out marketing bots. Relead is built to stay on the right side.</p>
+        <mat-button-toggle-group
+          [value]="mode()"
+          (change)="mode.set($event.value)"
+          aria-label="Compare approaches"
+          hideSingleSelectionIndicator
+        >
+          <mat-button-toggle value="bot">Bot tools</mat-button-toggle>
+          <mat-button-toggle value="relead">Relead</mat-button-toggle>
+        </mat-button-toggle-group>
+      </div>
+      <mat-card class="compare" [class.bad]="mode() === 'bot'" reveal>
+        @for (c of comparison[mode()]; track c.text) {
+          <div class="row">
+            <mat-icon>{{ c.icon }}</mat-icon>
+            <span>{{ c.text }}</span>
+            <mat-icon class="verdict">{{ mode() === 'bot' ? 'close' : 'check' }}</mat-icon>
+          </div>
+        }
+      </mat-card>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section tinted" id="pricing">
+    <div class="container">
+      <h2 class="center" reveal>Priced for <span class="accent">tiny products.</span></h2>
+      <div class="slider-box" reveal>
+        <label>How many leads do you want a month? <b>{{ leadsWanted() }}</b></label>
+        <mat-slider min="10" max="300" step="10" discrete>
+          <input matSliderThumb [value]="leadsWanted()" (valueChange)="leadsWanted.set($event)" aria-label="Leads per month" />
+        </mat-slider>
+      </div>
+      <div class="plans">
+        <mat-card class="plan" [class.rec]="recommended() === 'builder'" reveal>
+          @if (recommended() === 'builder') { <span class="badge">Best for you</span> }
+          <h3>Builder</h3>
+          <div class="price">$29<small>/mo</small></div>
+          <ul>
+            <li><mat-icon>check</mat-icon> 1 product</li>
+            <li><mat-icon>check</mat-icon> ~50 scored leads / month</li>
+            <li><mat-icon>check</mat-icon> Reply drafts &amp; follow-ups</li>
+            <li><mat-icon>check</mat-icon> Lead cards by email</li>
+          </ul>
+          <a mat-stroked-button href="#waitlist">Join the waitlist</a>
+        </mat-card>
+        <mat-card class="plan" [class.rec]="recommended() === 'pro'" reveal>
+          @if (recommended() === 'pro') { <span class="badge">Best for you</span> }
+          <h3>Pro</h3>
+          <div class="price">$79<small>/mo</small></div>
+          <ul>
+            <li><mat-icon>check</mat-icon> Up to 3 products</li>
+            <li><mat-icon>check</mat-icon> ~300 scored leads / month</li>
+            <li><mat-icon>check</mat-icon> Reply drafts &amp; follow-ups</li>
+            <li><mat-icon>check</mat-icon> Lead cards to email, Slack or CRM</li>
+          </ul>
+          <a mat-flat-button href="#waitlist">Join the waitlist</a>
+        </mat-card>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container narrow">
+      <h2 class="center" reveal>Fair questions.</h2>
+      <mat-accordion reveal>
+        @for (f of faqs; track f.q) {
+          <mat-expansion-panel>
+            <mat-expansion-panel-header>
+              <mat-panel-title>{{ f.q }}</mat-panel-title>
+            </mat-expansion-panel-header>
+            <p>{{ f.a }}</p>
+          </mat-expansion-panel>
+        }
+      </mat-accordion>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="waitlist">
+    <div class="container narrow center" reveal>
+      <h2>Your buyers are<br /><span class="accent">already talking.</span></h2>
+      <p class="sub">Be first in line.</p>
+      @if (!joined()) {
+        <form class="waitlist" (ngSubmit)="f.valid && joinWaitlist()" #f="ngForm">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>Your email</mat-label>
+            <input matInput type="email" name="email" [(ngModel)]="email" required email />
+          </mat-form-field>
+          <button mat-flat-button class="big" type="submit">Get early access</button>
+        </form>
+      } @else {
+        <p class="thanks"><mat-icon>celebration</mat-icon> You’re on the list.</p>
+      }
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span class="logo">re<span>lead</span></span>
+    <small>Made at Startup Weekend Côte d’Azur 2026 · Not affiliated with Reddit, Inc.</small>
+  </div>
+</footer>
