@@ -2,12 +2,17 @@
   <div class="container nav-inner">
     <a href="#" class="logo"><img src="logo.png" alt="" width="32" height="32" /><b>re<span>lead</span></b></a>
     <nav class="links">
-      <a mat-button href="#how">How it works</a>
-      <a mat-button href="#features">Features</a>
-      <a mat-button href="#pricing">Pricing</a>
-      <a mat-button href="#faq">FAQ</a>
+      <a mat-button href="#how">{{ t().nav.how }}</a>
+      <a mat-button href="#features">{{ t().nav.features }}</a>
+      <a mat-button href="#pricing">{{ t().nav.pricing }}</a>
+      <a mat-button href="#faq">{{ t().nav.faq }}</a>
     </nav>
-    <a mat-flat-button href="#waitlist">Get early access</a>
+    <div class="nav-actions">
+      <button mat-stroked-button class="lang" type="button" (click)="toggleLang()" [attr.aria-label]="t().switchTo" [attr.title]="t().switchTo">
+        {{ lang() === 'fr' ? 'EN' : 'FR' }}
+      </button>
+      <a mat-flat-button href="#waitlist">{{ t().nav.cta }}</a>
+    </div>
   </div>
 </mat-toolbar>
 
@@ -17,16 +22,16 @@
     <div class="container hero-inner">
       <div class="hero-copy">
         <h1>
-          @for (l of heroLines; track l; let i = $index) {
+          @for (l of t().heroLines; track $index; let i = $index) {
             <span class="line" [class.lit]="i === heroIndex()">{{ l }}</span>
           }
         </h1>
-        <p class="sub">Relead checks the market before you build, finds your buyers on Reddit after, and keeps listening once you launch.</p>
+        <p class="sub">{{ t().heroSub }}</p>
         <div class="cta-row">
-          <a mat-flat-button class="big" href="#waitlist">Get early access</a>
-          <a mat-stroked-button class="big" href="#how">How it works</a>
+          <a mat-flat-button class="big" href="#waitlist">{{ t().nav.cta }}</a>
+          <a mat-stroked-button class="big" href="#how">{{ t().heroHow }}</a>
         </div>
-        <p class="fine"><mat-icon>check_circle</mat-icon> No bots <mat-icon>check_circle</mat-icon> No fake accounts <mat-icon>check_circle</mat-icon> No cold DMs</p>
+        <p class="fine">@for (f of t().heroFine; track $index) { <mat-icon>check_circle</mat-icon> {{ f }} }</p>
       </div>
     </div>
   </section>
@@ -34,22 +39,22 @@
   <!-- HOW -->
   <section class="section tinted" id="how">
     <div class="container">
-      <h2 class="center" reveal>One copilot. <span class="accent">Three stages.</span></h2>
+      <h2 class="center" reveal>{{ t().howTitle[0] }} <span class="accent">{{ t().howTitle[1] }}</span></h2>
       <div class="flow">
         <div class="track" aria-hidden="true"></div>
-        @for (st of stages; track st.key; let si = $index) {
+        @for (st of t().stages; track st.key; let si = $index) {
           <div class="lane" [class.live]="!st.soon" reveal>
             <div class="node">
               <div class="dot"><mat-icon>{{ st.icon }}</mat-icon></div>
               <span class="when">{{ st.when }}</span>
               <h3>{{ st.name }}</h3>
               @if (!st.soon) {
-                <span class="soon now">Available at launch</span>
+                <span class="soon now">{{ t().availableNow }}</span>
               }
               <p class="tag">{{ st.tagline }}</p>
             </div>
             <ol class="chain">
-              @for (s of st.steps; track s.title) {
+              @for (s of st.steps; track s.icon) {
                 <li>
                   <mat-icon>{{ s.icon }}</mat-icon>
                   <div>
@@ -71,27 +76,27 @@
   <!-- SAFE -->
   <section class="section" id="features">
     <div class="container">
-      <h2 class="center" reveal>Sell on Reddit.<br /><span class="accent">Keep your account.</span></h2>
-      <p class="sub center" reveal>Reddit is wiping out marketing bots. Relead is built to stay on the right side.</p>
+      <h2 class="center" reveal>{{ t().featTitle[0] }}<br /><span class="accent">{{ t().featTitle[1] }}</span></h2>
+      <p class="sub center" reveal>{{ t().featSub }}</p>
       <div class="table-wrap" reveal>
         <table class="compare">
           <thead>
             <tr>
               <th></th>
-              <th>Alert tools</th>
-              <th>Auto-posting bots</th>
-              <th class="us">Relead</th>
+              <th>{{ t().cols[0] }}</th>
+              <th>{{ t().cols[1] }}</th>
+              <th class="us">{{ t().cols[2] }}</th>
             </tr>
           </thead>
           <tbody>
-            @for (r of comparison; track r.label) {
+            @for (r of t().comparison; track $index) {
               <tr>
                 <th scope="row">{{ r.label }}</th>
-                @for (c of [r.alerts, r.bots, r.relead]; track $index; let last = $last) {
+                @for (c of r.cells; track $index; let last = $last) {
                   <td [class.us]="last">
                     <mat-icon [class]="c.ok">{{ c.ok === 'yes' ? 'check_circle' : c.ok === 'no' ? 'cancel' : 'remove_circle' }}</mat-icon>
                     <span>{{ c.text }}</span>
-                    @if ($any(c).soon) { <span class="soon">{{ $any(c).soon }}</span> }
+                    @if (c.soon) { <span class="soon">{{ c.soon }}</span> }
                   </td>
                 }
               </tr>
@@ -105,15 +110,15 @@
   <!-- PRICING -->
   <section class="section tinted" id="pricing">
     <div class="container">
-      <h2 class="center" reveal>Priced for <span class="accent">tiny products.</span></h2>
+      <h2 class="center" reveal>{{ t().priceTitle[0] }} <span class="accent">{{ t().priceTitle[1] }}</span></h2>
       <div class="plans">
-        @for (p of plans; track p.key) {
+        @for (p of t().plans; track p.key) {
           <mat-card class="plan" [class.rec]="recommended() === p.key" reveal>
-            @if (recommended() === p.key) { <span class="badge">Recommended</span> }
+            @if (recommended() === p.key) { <span class="badge">{{ t().recommended }}</span> }
             <h3>{{ p.name }}</h3>
-            <div class="price">{{ p.price }}€<small>/month</small></div>
+            <div class="price">{{ lang() === 'fr' ? p.price + ' €' : '€' + p.price }}<small>{{ t().perMonth }}</small></div>
             <ul>
-              @for (f of p.features; track f.text) {
+              @for (f of p.features; track $index) {
                 <li [class.off]="f.off">
                   <mat-icon>{{ f.off ? 'remove' : 'check' }}</mat-icon>
                   <span>{{ f.text }}</span>
@@ -121,9 +126,9 @@
               }
             </ul>
             @if (recommended() === p.key) {
-              <a mat-flat-button href="#waitlist">Join the waitlist</a>
+              <a mat-flat-button href="#waitlist">{{ t().joinWaitlist }}</a>
             } @else {
-              <a mat-stroked-button href="#waitlist">Join the waitlist</a>
+              <a mat-stroked-button href="#waitlist">{{ t().joinWaitlist }}</a>
             }
           </mat-card>
         }
@@ -134,9 +139,9 @@
   <!-- FAQ -->
   <section class="section" id="faq">
     <div class="container narrow">
-      <h2 class="center" reveal>Fair questions.</h2>
+      <h2 class="center" reveal>{{ t().faqTitle }}</h2>
       <mat-accordion reveal>
-        @for (f of faqs; track f.q) {
+        @for (f of t().faqs; track $index) {
           <mat-expansion-panel>
             <mat-expansion-panel-header>
               <mat-panel-title>{{ f.q }}</mat-panel-title>
@@ -151,8 +156,8 @@
   <!-- CTA -->
   <section class="cta tinted" id="waitlist">
     <div class="container narrow center" reveal>
-        <h2>Your buyers are<br /><span class="accent">already talking.</span></h2>
-        <p class="sub">Be first in line.</p>
+        <h2>{{ t().ctaTitle[0] }}<br /><span class="accent">{{ t().ctaTitle[1] }}</span></h2>
+        <p class="sub">{{ t().ctaSub }}</p>
         @if (!joined()) {
           <form class="waitlist" (ngSubmit)="f.valid && joinWaitlist()" #f="ngForm" novalidate>
             <div class="pill-field" [class.invalid]="f.submitted && f.invalid">
@@ -163,18 +168,18 @@
                 [(ngModel)]="email"
                 required
                 email
-                placeholder="you@yourproduct.com"
-                aria-label="Your email"
+                [placeholder]="t().emailPh"
+                [attr.aria-label]="t().emailLabel"
                 autocomplete="email"
               />
-              <button mat-flat-button type="submit">Get early access</button>
+              <button mat-flat-button type="submit">{{ t().nav.cta }}</button>
             </div>
             @if (f.submitted && f.invalid) {
-              <p class="err">Please enter a valid email.</p>
+              <p class="err">{{ t().emailErr }}</p>
             }
           </form>
         } @else {
-          <p class="thanks"><mat-icon>celebration</mat-icon> You’re on the list. Talk soon!</p>
+          <p class="thanks"><mat-icon>celebration</mat-icon> {{ t().thanks }}</p>
         }
     </div>
   </section>
@@ -183,6 +188,6 @@
 <footer class="footer">
   <div class="container footer-inner">
     <span class="logo"><img src="logo.png" alt="" width="28" height="28" /><b>re<span>lead</span></b></span>
-    <small>Made at Startup Weekend Côte d’Azur 2026 · Not affiliated with Reddit, Inc.</small>
+    <small>{{ t().footer }}</small>
   </div>
 </footer>
