@@ -44,7 +44,7 @@ export class App implements OnInit, OnDestroy {
     },
     {
       key: 'sell', soon: '', icon: 'local_fire_department', when: 'Once it’s built', name: 'Sell',
-      tagline: 'Four steps. Zero cold DMs.',
+      tagline: 'Zero cold DMs.',
       steps: [
         { icon: 'link', title: 'Paste your URL', text: 'We learn what you solve. No keyword lists.' },
         { icon: 'radar', title: 'Spot the intent', text: 'Real people, real problems, scored for buying intent.' },
@@ -62,7 +62,6 @@ export class App implements OnInit, OnDestroy {
       ],
     },
   ];
-  protected readonly activeStage = signal(1);
 
   protected readonly comparison = [
     { label: 'Validates your idea', alerts: { ok: 'part', text: 'Manual digging' }, bots: { ok: 'no', text: 'No' }, relead: { ok: 'yes', text: 'Demand report', soon: 'Q1 2027' } },

@@ -37,37 +37,34 @@
   <section class="section tinted" id="how">
     <div class="container">
       <h2 class="center" reveal>One copilot. <span class="accent">Three stages.</span></h2>
-      <div class="stage-picker" reveal>
-        @for (st of stages; track st.key; let i = $index) {
-          <button
-            class="stage-btn"
-            [class.on]="i === activeStage()"
-            (click)="activeStage.set(i)"
-            type="button"
-          >
-            <mat-icon>{{ st.icon }}</mat-icon>
-            <span class="when">{{ st.when }}</span>
-            <b>{{ st.name }}</b>
-            @if (st.soon) { <span class="soon">{{ st.soon }}</span> }
-          </button>
+      <div class="flow">
+        <div class="track" aria-hidden="true"></div>
+        @for (st of stages; track st.key; let si = $index) {
+          <div class="lane" [class.live]="!st.soon" reveal>
+            <div class="node">
+              <div class="dot"><mat-icon>{{ st.icon }}</mat-icon></div>
+              <span class="when">{{ st.when }}</span>
+              <h3>{{ st.name }}</h3>
+              @if (st.soon) {
+                <span class="soon">{{ st.soon }}</span>
+              } @else {
+                <span class="soon now">Available at launch</span>
+              }
+              <p class="tag">{{ st.tagline }}</p>
+            </div>
+            <ol class="chain">
+              @for (s of st.steps; track s.title) {
+                <li>
+                  <mat-icon>{{ s.icon }}</mat-icon>
+                  <div>
+                    <b>{{ s.title }}</b>
+                    <span>{{ s.text }}</span>
+                  </div>
+                </li>
+              }
+            </ol>
+          </div>
         }
-      </div>
-      @let st = stages[activeStage()];
-      <div class="stage-body" [attr.data-k]="st.key">
-        <p class="stage-tag">
-          {{ st.tagline }}
-          @if (st.soon) { <span class="soon">Coming {{ st.soon }}</span> }
-        </p>
-        <div class="steps" [class.three]="st.steps.length === 3">
-          @for (s of st.steps; track s.title; let i = $index) {
-            <mat-card class="step">
-              <div class="num">{{ i + 1 }}</div>
-              <mat-icon class="ic">{{ s.icon }}</mat-icon>
-              <h3>{{ s.title }}</h3>
-              <p>{{ s.text }}</p>
-            </mat-card>
-          }
-        </div>
       </div>
     </div>
   </section>
