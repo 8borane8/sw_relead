@@ -108,38 +108,31 @@
       <h2 class="center" reveal>Priced for <span class="accent">tiny products.</span></h2>
       <div class="slider-box" reveal>
         <label>How many leads do you want a month? <b>{{ leadsWanted() }}</b></label>
-        <mat-slider min="10" max="300" step="10" discrete>
+        <mat-slider min="1" max="100" step="1" discrete>
           <input matSliderThumb [value]="leadsWanted()" (valueChange)="leadsWanted.set($event)" aria-label="Leads per month" />
         </mat-slider>
       </div>
       <div class="plans">
-        <mat-card class="plan" [class.rec]="recommended() === 'builder'" reveal>
-          @if (recommended() === 'builder') { <span class="badge">Best for you</span> }
-          <h3>Builder</h3>
-          <div class="price">$29<small>/mo</small></div>
-          <ul>
-            <li><mat-icon>check</mat-icon> 1 product</li>
-            <li><mat-icon>check</mat-icon> <span>Market checks for new ideas <span class="soon">Q1 2027</span></span></li>
-            <li><mat-icon>check</mat-icon> ~50 scored leads / month</li>
-            <li><mat-icon>check</mat-icon> Reply drafts &amp; follow-ups</li>
-            <li><mat-icon>check</mat-icon> Lead cards by email</li>
-          </ul>
-          <a mat-stroked-button href="#waitlist">Join the waitlist</a>
-        </mat-card>
-        <mat-card class="plan" [class.rec]="recommended() === 'pro'" reveal>
-          @if (recommended() === 'pro') { <span class="badge">Best for you</span> }
-          <h3>Pro</h3>
-          <div class="price">$79<small>/mo</small></div>
-          <ul>
-            <li><mat-icon>check</mat-icon> Up to 3 products</li>
-            <li><mat-icon>check</mat-icon> <span>Market checks for new ideas <span class="soon">Q1 2027</span></span></li>
-            <li><mat-icon>check</mat-icon> ~300 scored leads / month</li>
-            <li><mat-icon>check</mat-icon> Reply drafts &amp; follow-ups</li>
-            <li><mat-icon>check</mat-icon> Lead cards to email, Slack or CRM</li>
-            <li><mat-icon>check</mat-icon> <span>Feedback &amp; competitor watch <span class="soon">Q1 2027</span></span></li>
-          </ul>
-          <a mat-flat-button href="#waitlist">Join the waitlist</a>
-        </mat-card>
+        @for (p of plans; track p.key) {
+          <mat-card class="plan" [class.rec]="recommended() === p.key" reveal>
+            @if (recommended() === p.key) { <span class="badge">Best for you</span> }
+            <h3>{{ p.name }}</h3>
+            <div class="price">{{ p.price }}€<small>/month</small></div>
+            <ul>
+              @for (f of p.features; track f.text) {
+                <li [class.off]="f.off">
+                  <mat-icon>{{ f.off ? 'remove' : 'check' }}</mat-icon>
+                  <span>{{ f.text }}</span>
+                </li>
+              }
+            </ul>
+            @if (recommended() === p.key) {
+              <a mat-flat-button href="#waitlist">Join the waitlist</a>
+            } @else {
+              <a mat-stroked-button href="#waitlist">Join the waitlist</a>
+            }
+          </mat-card>
+        }
       </div>
     </div>
   </section>
