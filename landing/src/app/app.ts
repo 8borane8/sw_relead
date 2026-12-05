@@ -1,10 +1,9 @@
-import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatIconModule } from '@angular/material/icon';
-import { MatSliderModule } from '@angular/material/slider';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Reveal } from './shared/reveal.directive';
@@ -17,7 +16,6 @@ import { Reveal } from './shared/reveal.directive';
     MatCardModule,
     MatExpansionModule,
     MatIconModule,
-    MatSliderModule,
     MatSnackBarModule,
     MatToolbarModule,
     Reveal,
@@ -103,10 +101,7 @@ export class App implements OnInit, OnDestroy {
       ],
     },
   ];
-  protected readonly leadsWanted = signal(20);
-  protected readonly recommended = computed(
-    () => (this.plans.find((p) => this.leadsWanted() <= p.max) ?? this.plans[this.plans.length - 1]).key,
-  );
+  protected readonly recommended = signal('builder');
 
   protected readonly faqs = [
     { q: 'Can I use Relead before building anything?', a: 'Soon. Market checks arrive in Q1 2027: describe your idea and Relead shows you whether people are asking for it, and where.' },

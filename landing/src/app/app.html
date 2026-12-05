@@ -106,16 +106,10 @@
   <section class="section tinted" id="pricing">
     <div class="container">
       <h2 class="center" reveal>Priced for <span class="accent">tiny products.</span></h2>
-      <div class="slider-box" reveal>
-        <label>How many leads do you want a month? <b>{{ leadsWanted() }}</b></label>
-        <mat-slider min="1" max="100" step="1" discrete>
-          <input matSliderThumb [value]="leadsWanted()" (valueChange)="leadsWanted.set($event)" aria-label="Leads per month" />
-        </mat-slider>
-      </div>
       <div class="plans">
         @for (p of plans; track p.key) {
           <mat-card class="plan" [class.rec]="recommended() === p.key" reveal>
-            @if (recommended() === p.key) { <span class="badge">Best for you</span> }
+            @if (recommended() === p.key) { <span class="badge">Recommended</span> }
             <h3>{{ p.name }}</h3>
             <div class="price">{{ p.price }}€<small>/month</small></div>
             <ul>
