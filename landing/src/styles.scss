@@ -45,10 +45,7 @@ h1, h2, h3 {
 }
 
 .accent {
-  background: linear-gradient(90deg, var(--mat-sys-primary), var(--mat-sys-tertiary));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--mat-sys-primary);
 }
 
 /* Scroll reveal */

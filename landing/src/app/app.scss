@@ -29,13 +29,6 @@ h3 { font-size: 20px; margin: 12px 0 6px; }
   display: flex; align-items: center;
 }
 .hero-inner { width: 100%; }
-.blob {
-  position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.45; pointer-events: none;
-  animation: float 14s ease-in-out infinite alternate;
-}
-.b1 { width: 520px; height: 520px; background: var(--mat-sys-primary-container); top: -160px; right: -120px; }
-.b2 { width: 420px; height: 420px; background: var(--mat-sys-tertiary-container); bottom: -180px; left: -140px; animation-delay: -6s; }
-@keyframes float { to { transform: translate(40px, 30px) scale(1.1); } }
 
 .hero-inner { position: relative; max-width: 900px; text-align: center; }
 .hero-inner .cta-row, .hero-inner .fine { justify-content: center; }
@@ -43,10 +36,7 @@ h1 { font-size: clamp(44px, 7vw, 88px); line-height: 1.05; margin: 0; }
 .line {
   display: block; color: var(--mat-sys-outline-variant);
   transition: color 0.6s ease, transform 0.6s ease;
-  &.lit {
-    background: linear-gradient(90deg, var(--mat-sys-primary), var(--mat-sys-tertiary));
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
+  &.lit { color: var(--mat-sys-primary); }
 }
 .cta-row, .hero-inner .fine { justify-content: center; }
 h1 { font-size: clamp(44px, 7vw, 92px); line-height: 1; margin: 0; min-height: 3em; }
@@ -65,7 +55,7 @@ h1 { font-size: clamp(44px, 7vw, 92px); line-height: 1; margin: 0; min-height: 3
 .flow { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 56px; }
 .track {
   position: absolute; top: 32px; left: 16.66%; right: 16.66%; height: 4px; border-radius: 4px;
-  background: linear-gradient(90deg, var(--mat-sys-outline-variant), var(--mat-sys-primary) 50%, var(--mat-sys-outline-variant));
+  background: var(--mat-sys-outline-variant);
 }
 .lane { position: relative; display: flex; flex-direction: column; align-items: center; }
 .node {
@@ -88,8 +78,8 @@ h1 { font-size: clamp(44px, 7vw, 92px); line-height: 1; margin: 0; min-height: 3
 .chain {
   position: relative; list-style: none; margin: 24px 0 0; padding: 0; width: 100%; display: grid; gap: 14px;
   &::before {
-    content: ''; position: absolute; top: -24px; bottom: 24px; left: 50%; width: 2px; transform: translateX(-1px);
-    background: repeating-linear-gradient(to bottom, var(--mat-sys-outline-variant) 0 6px, transparent 6px 12px);
+    content: ''; position: absolute; top: -24px; bottom: 24px; left: 50%; width: 0; transform: translateX(-1px);
+    border-left: 2px dashed var(--mat-sys-outline-variant);
   }
   li {
     position: relative; display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; border-radius: 20px;
