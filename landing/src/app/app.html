@@ -48,12 +48,16 @@
             <mat-icon>{{ st.icon }}</mat-icon>
             <span class="when">{{ st.when }}</span>
             <b>{{ st.name }}</b>
+            @if (st.soon) { <span class="soon">{{ st.soon }}</span> }
           </button>
         }
       </div>
       @let st = stages[activeStage()];
       <div class="stage-body" [attr.data-k]="st.key">
-        <p class="stage-tag">{{ st.tagline }}</p>
+        <p class="stage-tag">
+          {{ st.tagline }}
+          @if (st.soon) { <span class="soon">Coming {{ st.soon }}</span> }
+        </p>
         <div class="steps" [class.three]="st.steps.length === 3">
           @for (s of st.steps; track s.title; let i = $index) {
             <mat-card class="step">
@@ -91,6 +95,7 @@
                   <td [class.us]="last">
                     <mat-icon [class]="c.ok">{{ c.ok === 'yes' ? 'check_circle' : c.ok === 'no' ? 'cancel' : 'remove_circle' }}</mat-icon>
                     <span>{{ c.text }}</span>
+                    @if ($any(c).soon) { <span class="soon">{{ $any(c).soon }}</span> }
                   </td>
                 }
               </tr>
@@ -118,7 +123,7 @@
           <div class="price">$29<small>/mo</small></div>
           <ul>
             <li><mat-icon>check</mat-icon> 1 product</li>
-            <li><mat-icon>check</mat-icon> Market checks for new ideas</li>
+            <li><mat-icon>check</mat-icon> Market checks for new ideas <span class="soon">Q1 2027</span></li>
             <li><mat-icon>check</mat-icon> ~50 scored leads / month</li>
             <li><mat-icon>check</mat-icon> Reply drafts &amp; follow-ups</li>
             <li><mat-icon>check</mat-icon> Lead cards by email</li>
@@ -131,11 +136,11 @@
           <div class="price">$79<small>/mo</small></div>
           <ul>
             <li><mat-icon>check</mat-icon> Up to 3 products</li>
-            <li><mat-icon>check</mat-icon> Market checks for new ideas</li>
+            <li><mat-icon>check</mat-icon> Market checks for new ideas <span class="soon">Q1 2027</span></li>
             <li><mat-icon>check</mat-icon> ~300 scored leads / month</li>
             <li><mat-icon>check</mat-icon> Reply drafts &amp; follow-ups</li>
             <li><mat-icon>check</mat-icon> Lead cards to email, Slack or CRM</li>
-            <li><mat-icon>check</mat-icon> Feedback &amp; competitor watch</li>
+            <li><mat-icon>check</mat-icon> Feedback &amp; competitor watch <span class="soon">Q1 2027</span></li>
           </ul>
           <a mat-flat-button href="#waitlist">Join the waitlist</a>
         </mat-card>

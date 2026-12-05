@@ -38,7 +38,7 @@ export class App implements OnInit, OnDestroy {
 
   protected readonly stages = [
     {
-      key: 'validate', icon: 'lightbulb', when: 'Before you build', name: 'Validate',
+      key: 'validate', soon: 'Q1 2027', icon: 'lightbulb', when: 'Before you build', name: 'Validate',
       tagline: 'Don’t build in the dark.',
       steps: [
         { icon: 'edit_note', title: 'Describe your idea', text: 'A few lines is enough.' },
@@ -47,7 +47,7 @@ export class App implements OnInit, OnDestroy {
       ],
     },
     {
-      key: 'sell', icon: 'local_fire_department', when: 'Once it’s built', name: 'Sell',
+      key: 'sell', soon: '', icon: 'local_fire_department', when: 'Once it’s built', name: 'Sell',
       tagline: 'Four steps. Zero cold DMs.',
       steps: [
         { icon: 'link', title: 'Paste your URL', text: 'We learn what you solve. No keyword lists.' },
@@ -57,7 +57,7 @@ export class App implements OnInit, OnDestroy {
       ],
     },
     {
-      key: 'listen', icon: 'hearing', when: 'After launch', name: 'Listen',
+      key: 'listen', soon: 'Q1 2027', icon: 'hearing', when: 'After launch', name: 'Listen',
       tagline: 'Know what to build next.',
       steps: [
         { icon: 'reviews', title: 'User feedback', text: 'What people say about your product, good and bad.' },
@@ -69,13 +69,13 @@ export class App implements OnInit, OnDestroy {
   protected readonly activeStage = signal(1);
 
   protected readonly comparison = [
-    { label: 'Validates your idea', alerts: { ok: 'part', text: 'Manual digging' }, bots: { ok: 'no', text: 'No' }, relead: { ok: 'yes', text: 'Demand report' } },
+    { label: 'Validates your idea', alerts: { ok: 'part', text: 'Manual digging' }, bots: { ok: 'no', text: 'No' }, relead: { ok: 'yes', text: 'Demand report', soon: 'Q1 2027' } },
     { label: 'Finds buyers', alerts: { ok: 'part', text: 'Keyword matches' }, bots: { ok: 'yes', text: 'Scored' }, relead: { ok: 'yes', text: 'Scored on your product' } },
     { label: 'Who posts', alerts: { ok: 'part', text: 'You, from scratch' }, bots: { ok: 'no', text: 'Fake accounts' }, relead: { ok: 'yes', text: 'You, from a draft' } },
     { label: 'Replies', alerts: { ok: 'no', text: 'None' }, bots: { ok: 'no', text: 'Same pitch everywhere' }, relead: { ok: 'yes', text: 'Tailored, disclosed' } },
     { label: 'Follows the conversation', alerts: { ok: 'no', text: 'No' }, bots: { ok: 'no', text: 'No' }, relead: { ok: 'yes', text: 'Suggests next message' } },
     { label: 'Hands you the lead', alerts: { ok: 'no', text: 'No' }, bots: { ok: 'no', text: 'No' }, relead: { ok: 'yes', text: 'With full context' } },
-    { label: 'Feedback & competitor watch', alerts: { ok: 'part', text: 'Raw keyword alerts' }, bots: { ok: 'no', text: 'No' }, relead: { ok: 'yes', text: 'Grouped and ranked' } },
+    { label: 'Feedback & competitor watch', alerts: { ok: 'part', text: 'Raw keyword alerts' }, bots: { ok: 'no', text: 'No' }, relead: { ok: 'yes', text: 'Grouped and ranked', soon: 'Q1 2027' } },
     { label: 'Automated ban risk', alerts: { ok: 'yes', text: 'None' }, bots: { ok: 'no', text: 'High' }, relead: { ok: 'yes', text: 'Very low, you post yourself' } },
   ];
 
@@ -83,7 +83,7 @@ export class App implements OnInit, OnDestroy {
   protected readonly recommended = computed(() => (this.leadsWanted() <= 50 ? 'builder' : 'pro'));
 
   protected readonly faqs = [
-    { q: 'Can I use Relead before building anything?', a: 'Yes. Describe your idea and Relead shows you whether people are asking for it, and where.' },
+    { q: 'Can I use Relead before building anything?', a: 'Soon. Market checks arrive in Q1 2027: describe your idea and Relead shows you whether people are asking for it, and where.' },
     { q: 'Does Relead post for me?', a: 'No. Relead drafts, you post from your own account. You stay in control, your account stays safe.' },
     { q: 'Will I get banned?', a: 'Relead is built around Reddit’s rules: real accounts, disclosed replies, no bulk posting, no cold DMs, and a check of each subreddit’s rules. Moderators can still remove self-promotion they don’t like, so Relead flags strict communities before you post.' },
     { q: 'Why not keyword alerts + ChatGPT?', a: 'Alerts find posts. Relead understands your product, scores intent, follows the conversation and tells you when someone is ready to buy.' },

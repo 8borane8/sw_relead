@@ -65,7 +65,7 @@ h1 { font-size: clamp(44px, 7vw, 92px); line-height: 1; margin: 0; min-height: 3
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 840px; margin: 48px auto 0;
 }
 .stage-btn {
-  display: grid; justify-items: center; gap: 2px; padding: 18px 12px; cursor: pointer;
+  display: grid; justify-items: center; align-content: start; gap: 2px; padding: 18px 12px; cursor: pointer;
   border: 0; border-radius: 20px; font: inherit; color: var(--mat-sys-on-surface-variant);
   background: var(--mat-sys-surface-container); transition: background 0.3s, color 0.3s, transform 0.3s;
   mat-icon { font-size: 28px; width: 28px; height: 28px; margin-bottom: 4px; }
@@ -159,3 +159,11 @@ mat-expansion-panel p { color: var(--mat-sys-on-surface-variant); margin: 0; }
 }
 
 
+
+.soon {
+  display: inline-block; vertical-align: middle; margin-left: 6px; padding: 2px 8px; border-radius: 999px;
+  font: 600 11px/1.5 Inter, sans-serif; letter-spacing: 0; white-space: nowrap;
+  background: var(--mat-sys-tertiary-container); color: var(--mat-sys-on-tertiary-container);
+}
+.stage-btn .soon { margin: 6px 0 0; }
+.stage-btn.on .soon { background: var(--mat-sys-on-primary); color: var(--mat-sys-primary); }
