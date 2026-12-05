@@ -16,9 +16,8 @@
   <section class="hero">
     <div class="blob b1"></div>
     <div class="blob b2"></div>
-    <div class="container hero-grid">
+    <div class="container hero-inner">
       <div class="hero-copy">
-        <span class="pill"><mat-icon>bolt</mat-icon> For indie devs &amp; vibecoders</span>
         <h1>
           You build.<br />
           We find your<br />
@@ -35,7 +34,6 @@
         </div>
         <p class="fine"><mat-icon>check_circle</mat-icon> No bots <mat-icon>check_circle</mat-icon> No fake accounts <mat-icon>check_circle</mat-icon> No cold DMs</p>
       </div>
-      <app-demo class="hero-demo" />
     </div>
   </section>
 
@@ -45,30 +43,6 @@
       <div reveal><b>130M</b><span>people on Reddit every day</span></div>
       <div reveal><b>1M</b><span>new Lovable projects a week</span></div>
       <div reveal><b>0</b><span>fake accounts. Ever.</span></div>
-    </div>
-  </section>
-
-  <!-- PROBLEM -->
-  <section class="section">
-    <div class="container">
-      <h2 class="center" reveal>Shipping is easy.<br /><span class="accent">Selling isn’t.</span></h2>
-      <div class="cards3">
-        <mat-card appearance="outlined" reveal>
-          <mat-icon class="ic">notifications</mat-icon>
-          <h3>Alert tools</h3>
-          <p>Send you keywords. You do the rest.</p>
-        </mat-card>
-        <mat-card appearance="outlined" reveal>
-          <mat-icon class="ic">smart_toy</mat-icon>
-          <h3>Spam bots</h3>
-          <p>Post for you. Until the ban.</p>
-        </mat-card>
-        <mat-card class="hl" reveal>
-          <mat-icon class="ic">favorite</mat-icon>
-          <h3>Relead</h3>
-          <p>Finds them. Warms them. Hands them over.</p>
-        </mat-card>
-      </div>
     </div>
   </section>
 
@@ -96,29 +70,34 @@
 
   <!-- SAFE -->
   <section class="section" id="safe">
-    <div class="container safe">
-      <div reveal>
-        <h2>Sell on Reddit.<br /><span class="accent">Keep your account.</span></h2>
-        <p class="sub">Reddit is wiping out marketing bots. Relead is built to stay on the right side.</p>
-        <mat-button-toggle-group
-          [value]="mode()"
-          (change)="mode.set($event.value)"
-          aria-label="Compare approaches"
-          hideSingleSelectionIndicator
-        >
-          <mat-button-toggle value="bot">Bot tools</mat-button-toggle>
-          <mat-button-toggle value="relead">Relead</mat-button-toggle>
-        </mat-button-toggle-group>
+    <div class="container">
+      <h2 class="center" reveal>Sell on Reddit.<br /><span class="accent">Keep your account.</span></h2>
+      <p class="sub center" reveal>Reddit is wiping out marketing bots. Relead is built to stay on the right side.</p>
+      <div class="table-wrap" reveal>
+        <table class="compare">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Alert tools</th>
+              <th>Auto-posting bots</th>
+              <th class="us">Relead</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of comparison; track r.label) {
+              <tr>
+                <th scope="row">{{ r.label }}</th>
+                @for (c of [r.alerts, r.bots, r.relead]; track $index; let last = $last) {
+                  <td [class.us]="last">
+                    <mat-icon [class]="c.ok">{{ c.ok === 'yes' ? 'check_circle' : c.ok === 'no' ? 'cancel' : 'remove_circle' }}</mat-icon>
+                    <span>{{ c.text }}</span>
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
       </div>
-      <mat-card class="compare" [class.bad]="mode() === 'bot'" reveal>
-        @for (c of comparison[mode()]; track c.text) {
-          <div class="row">
-            <mat-icon>{{ c.icon }}</mat-icon>
-            <span>{{ c.text }}</span>
-            <mat-icon class="verdict">{{ mode() === 'bot' ? 'close' : 'check' }}</mat-icon>
-          </div>
-        }
-      </mat-card>
     </div>
   </section>
 
@@ -179,7 +158,7 @@
   </section>
 
   <!-- CTA -->
-  <section class="cta" id="waitlist">
+  <section class="cta tinted" id="waitlist">
     <div class="container narrow center" reveal>
       <h2>Your buyers are<br /><span class="accent">already talking.</span></h2>
       <p class="sub">Be first in line.</p>

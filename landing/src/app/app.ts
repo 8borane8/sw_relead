@@ -1,7 +1,6 @@
 import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatCardModule } from '@angular/material/card';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -10,7 +9,6 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSliderModule } from '@angular/material/slider';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatToolbarModule } from '@angular/material/toolbar';
-import { Demo } from './demo/demo';
 import { Reveal } from './shared/reveal.directive';
 
 @Component({
@@ -18,7 +16,6 @@ import { Reveal } from './shared/reveal.directive';
   imports: [
     FormsModule,
     MatButtonModule,
-    MatButtonToggleModule,
     MatCardModule,
     MatExpansionModule,
     MatFormFieldModule,
@@ -27,7 +24,6 @@ import { Reveal } from './shared/reveal.directive';
     MatSliderModule,
     MatSnackBarModule,
     MatToolbarModule,
-    Demo,
     Reveal,
   ],
   templateUrl: './app.html',
@@ -48,21 +44,14 @@ export class App implements OnInit, OnDestroy {
   ];
   protected readonly activeStep = signal(0);
 
-  protected readonly mode = signal<'bot' | 'relead'>('relead');
-  protected readonly comparison = {
-    bot: [
-      { icon: 'smart_toy', text: 'Fake accounts post for you' },
-      { icon: 'content_copy', text: 'Same pitch, 50 subreddits' },
-      { icon: 'mail', text: 'Cold DMs nobody asked for' },
-      { icon: 'block', text: 'Banned by Tuesday' },
-    ],
-    relead: [
-      { icon: 'person', text: 'Your account, your voice' },
-      { icon: 'tune', text: 'Every reply tailored and approved' },
-      { icon: 'front_hand', text: 'DMs only when they ask' },
-      { icon: 'verified_user', text: 'Disclosed, rule-aware, ban-safe' },
-    ],
-  };
+  protected readonly comparison = [
+    { label: 'Finds buyers', alerts: { ok: 'part', text: 'Keyword matches' }, bots: { ok: 'yes', text: 'Scored' }, relead: { ok: 'yes', text: 'Scored on your product' } },
+    { label: 'Who posts', alerts: { ok: 'part', text: 'You, from scratch' }, bots: { ok: 'no', text: 'Fake accounts' }, relead: { ok: 'yes', text: 'You, from a draft' } },
+    { label: 'Replies', alerts: { ok: 'no', text: 'None' }, bots: { ok: 'no', text: 'Same pitch everywhere' }, relead: { ok: 'yes', text: 'Tailored, disclosed' } },
+    { label: 'Follows the conversation', alerts: { ok: 'no', text: 'No' }, bots: { ok: 'no', text: 'No' }, relead: { ok: 'yes', text: 'Suggests next message' } },
+    { label: 'Hands you the lead', alerts: { ok: 'no', text: 'No' }, bots: { ok: 'no', text: 'No' }, relead: { ok: 'yes', text: 'With full context' } },
+    { label: 'Ban risk', alerts: { ok: 'yes', text: 'None' }, bots: { ok: 'no', text: 'High' }, relead: { ok: 'yes', text: 'Low' } },
+  ];
 
   protected readonly leadsWanted = signal(40);
   protected readonly recommended = computed(() => (this.leadsWanted() <= 50 ? 'builder' : 'pro'));

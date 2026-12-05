@@ -10,8 +10,7 @@ npm run build      # production build in dist/landing/browser
 
 ## Structure
 
-- `src/app/app.*`: page sections (hero, stats, problem, how it works, ban-safe toggle, pricing slider, FAQ, waitlist)
-- `src/app/demo/`: interactive, simulated product demo in the hero (pick an example or type a URL)
+- `src/app/app.*`: page sections (hero, stats, how it works, comparison table, pricing slider, FAQ, waitlist)
 - `src/app/shared/reveal.directive.ts`: fade-in on scroll
 
 ## TODO
