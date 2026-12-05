@@ -45,9 +45,7 @@
               <div class="dot"><mat-icon>{{ st.icon }}</mat-icon></div>
               <span class="when">{{ st.when }}</span>
               <h3>{{ st.name }}</h3>
-              @if (st.soon) {
-                <span class="soon">{{ st.soon }}</span>
-              } @else {
+              @if (!st.soon) {
                 <span class="soon now">Available at launch</span>
               }
               <p class="tag">{{ st.tagline }}</p>
@@ -57,7 +55,10 @@
                 <li>
                   <mat-icon>{{ s.icon }}</mat-icon>
                   <div>
-                    <b>{{ s.title }}</b>
+                    <b>
+                      {{ s.title }}
+                      @if (st.soon) { <span class="soon">{{ st.soon }}</span> }
+                    </b>
                     <span>{{ s.text }}</span>
                   </div>
                 </li>
