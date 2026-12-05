@@ -167,8 +167,7 @@
 
   <!-- CTA -->
   <section class="cta tinted" id="waitlist">
-    <div class="container" reveal>
-      <div class="cta-card">
+    <div class="container narrow center" reveal>
         <h2>Your buyers are<br /><span class="accent">already talking.</span></h2>
         <p class="sub">Be first in line.</p>
         @if (!joined()) {
@@ -191,11 +190,9 @@
               <p class="err">Please enter a valid email.</p>
             }
           </form>
-          <p class="fine-print"><mat-icon>lock</mat-icon> No spam. One email when we open the doors.</p>
         } @else {
           <p class="thanks"><mat-icon>celebration</mat-icon> You’re on the list. Talk soon!</p>
         }
-      </div>
     </div>
   </section>
 </main>
