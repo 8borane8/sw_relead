@@ -1,11 +1,12 @@
 @use '@angular/material' as mat;
+@use './theme-colors' as relead;
 
 html {
   @include mat.theme(
     (
       color: (
-        primary: mat.$orange-palette,
-        tertiary: mat.$violet-palette,
+        primary: relead.$primary-palette,
+        tertiary: relead.$tertiary-palette,
       ),
       typography: (
         plain-family: 'Inter, Roboto, sans-serif',
@@ -15,6 +16,10 @@ html {
     )
   );
   scroll-behavior: smooth;
+
+  // Brand primary: use the exact Relead red-orange (palette tone 40 is darker).
+  --mat-sys-primary: #e74d2a;
+  --relead-shadow: rgb(150 40 10 / 0.35);
 }
 
 body {

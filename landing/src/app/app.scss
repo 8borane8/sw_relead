@@ -95,7 +95,7 @@ h1 { font-size: clamp(44px, 7vw, 92px); line-height: 1; margin: 0; min-height: 3
     position: relative; display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; border-radius: 20px;
     background: var(--mat-sys-surface-container-lowest); box-shadow: 0 0 0 1px var(--mat-sys-outline-variant);
     transition: transform 0.25s, box-shadow 0.25s;
-    &:hover { transform: translateY(-3px); box-shadow: 0 0 0 2px var(--mat-sys-primary), 0 16px 32px -20px rgb(120 50 0 / 0.4); }
+    &:hover { transform: translateY(-3px); box-shadow: 0 0 0 2px var(--mat-sys-primary), 0 16px 32px -20px var(--relead-shadow); }
     > mat-icon { color: var(--mat-sys-primary); flex-shrink: 0; }
     div { display: grid; gap: 2px; }
     b { font-family: 'Space Grotesk', sans-serif; font-size: 17px; }
@@ -134,7 +134,7 @@ h1 { font-size: clamp(44px, 7vw, 92px); line-height: 1; margin: 0; min-height: 3
   li { display: flex; align-items: center; gap: 8px; color: var(--mat-sys-on-surface-variant); }
   li mat-icon { color: var(--mat-sys-primary); font-size: 20px; width: 20px; height: 20px; }
   a { width: 100%; }
-  &.rec { transform: scale(1.03); box-shadow: 0 0 0 2px var(--mat-sys-primary), 0 24px 48px -24px rgb(120 50 0 / 0.45); }
+  &.rec { transform: scale(1.03); box-shadow: 0 0 0 2px var(--mat-sys-primary), 0 24px 48px -24px var(--relead-shadow); }
 }
 .plan.reveal.visible.rec { transform: scale(1.03); }
 .price { font-family: 'Space Grotesk', sans-serif; font-size: 56px; font-weight: 700; line-height: 1; small { font-size: 18px; color: var(--mat-sys-on-surface-variant); } }
