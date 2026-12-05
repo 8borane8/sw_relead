@@ -71,7 +71,7 @@ export class App implements OnInit, OnDestroy {
     { label: 'Follows the conversation', alerts: { ok: 'no', text: 'No' }, bots: { ok: 'no', text: 'No' }, relead: { ok: 'yes', text: 'Suggests next message' } },
     { label: 'Hands you the lead', alerts: { ok: 'no', text: 'No' }, bots: { ok: 'no', text: 'No' }, relead: { ok: 'yes', text: 'With full context' } },
     { label: 'Feedback & competitor watch', alerts: { ok: 'part', text: 'Raw keyword alerts' }, bots: { ok: 'no', text: 'No' }, relead: { ok: 'yes', text: 'Grouped and ranked', soon: 'Q1 2027' } },
-    { label: 'Automated ban risk', alerts: { ok: 'yes', text: 'None' }, bots: { ok: 'no', text: 'High' }, relead: { ok: 'yes', text: 'Very low, you post yourself' } },
+    { label: 'Automated ban risk', alerts: { ok: 'yes', text: 'None' }, bots: { ok: 'no', text: 'High' }, relead: { ok: 'yes', text: 'Very low' } },
   ];
 
   protected readonly leadsWanted = signal(40);
