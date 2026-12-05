@@ -19,15 +19,11 @@
     <div class="container hero-inner">
       <div class="hero-copy">
         <h1>
-          You build.<br />
-          We find your<br />
-          @for (w of words; track w; let i = $index) {
-            @if (i === wordIndex()) {
-              <span class="accent rotating">{{ w }}</span>
-            }
+          @for (l of heroLines; track l; let i = $index) {
+            <span class="line" [class.lit]="i === heroIndex()">{{ l }}</span>
           }
         </h1>
-        <p class="sub">Your customers are on Reddit, describing your product. We bring them to you.</p>
+        <p class="sub">Relead checks the market before you build, finds your buyers on Reddit after, and keeps listening once you launch.</p>
         <div class="cta-row">
           <a mat-flat-button class="big" href="#waitlist">Get early access</a>
           <a mat-stroked-button class="big" href="#how">How it works</a>
@@ -40,21 +36,34 @@
   <!-- HOW -->
   <section class="section tinted" id="how">
     <div class="container">
-      <h2 class="center" reveal>Four steps. <span class="accent">Zero cold DMs.</span></h2>
-      <div class="steps">
-        @for (s of steps; track s.title; let i = $index) {
-          <mat-card
-            class="step"
-            [class.active]="i === activeStep()"
-            (mouseenter)="activeStep.set(i)"
-            reveal
+      <h2 class="center" reveal>One copilot. <span class="accent">Three stages.</span></h2>
+      <div class="stage-picker" reveal>
+        @for (st of stages; track st.key; let i = $index) {
+          <button
+            class="stage-btn"
+            [class.on]="i === activeStage()"
+            (click)="activeStage.set(i)"
+            type="button"
           >
-            <div class="num">{{ i + 1 }}</div>
-            <mat-icon class="ic">{{ s.icon }}</mat-icon>
-            <h3>{{ s.title }}</h3>
-            <p>{{ s.text }}</p>
-          </mat-card>
+            <mat-icon>{{ st.icon }}</mat-icon>
+            <span class="when">{{ st.when }}</span>
+            <b>{{ st.name }}</b>
+          </button>
         }
+      </div>
+      @let st = stages[activeStage()];
+      <div class="stage-body" [attr.data-k]="st.key">
+        <p class="stage-tag">{{ st.tagline }}</p>
+        <div class="steps" [class.three]="st.steps.length === 3">
+          @for (s of st.steps; track s.title; let i = $index) {
+            <mat-card class="step">
+              <div class="num">{{ i + 1 }}</div>
+              <mat-icon class="ic">{{ s.icon }}</mat-icon>
+              <h3>{{ s.title }}</h3>
+              <p>{{ s.text }}</p>
+            </mat-card>
+          }
+        </div>
       </div>
     </div>
   </section>
@@ -109,6 +118,7 @@
           <div class="price">$29<small>/mo</small></div>
           <ul>
             <li><mat-icon>check</mat-icon> 1 product</li>
+            <li><mat-icon>check</mat-icon> Market checks for new ideas</li>
             <li><mat-icon>check</mat-icon> ~50 scored leads / month</li>
             <li><mat-icon>check</mat-icon> Reply drafts &amp; follow-ups</li>
             <li><mat-icon>check</mat-icon> Lead cards by email</li>
@@ -121,9 +131,11 @@
           <div class="price">$79<small>/mo</small></div>
           <ul>
             <li><mat-icon>check</mat-icon> Up to 3 products</li>
+            <li><mat-icon>check</mat-icon> Market checks for new ideas</li>
             <li><mat-icon>check</mat-icon> ~300 scored leads / month</li>
             <li><mat-icon>check</mat-icon> Reply drafts &amp; follow-ups</li>
             <li><mat-icon>check</mat-icon> Lead cards to email, Slack or CRM</li>
+            <li><mat-icon>check</mat-icon> Feedback &amp; competitor watch</li>
           </ul>
           <a mat-flat-button href="#waitlist">Join the waitlist</a>
         </mat-card>
