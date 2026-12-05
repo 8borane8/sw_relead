@@ -58,7 +58,7 @@ export class App implements OnInit, OnDestroy {
 
   protected readonly faqs = [
     { q: 'Does Relead post for me?', a: 'No. Relead drafts, you post from your own account. You stay in control, your account stays safe.' },
-    { q: 'Will I get banned?', a: 'Relead is built around Reddit’s rules: real accounts, disclosed replies, no bulk posting, no cold DMs, and a check of each subreddit’s rules.' },
+    { q: 'Will I get banned?', a: 'Relead is built around Reddit’s rules: real accounts, disclosed replies, no bulk posting, no cold DMs, and a check of each subreddit’s rules. Moderators can still remove self-promotion they don’t like, so Relead flags strict communities before you post.' },
     { q: 'Why not keyword alerts + ChatGPT?', a: 'Alerts find posts. Relead understands your product, scores intent, follows the conversation and tells you when someone is ready to buy.' },
     { q: 'Only Reddit?', a: 'Reddit first. Hacker News, X, Discord and forums are next.' },
     { q: 'Affiliated with Reddit?', a: 'No. Relead is independent and not endorsed by Reddit, Inc.' },
